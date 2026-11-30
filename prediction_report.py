@@ -1,4 +1,4 @@
-
+from prediction_logger import load_predictions
 def summarize_predictions(predictions):
     data = {}
     predictions_count = 0
@@ -38,6 +38,11 @@ def generate_report(predictions, threshold=0.80):
     data["average_confidence"] = average_confidence
 
     return data
+if __name__ == "__main__":
+    predictions = load_predictions("predictions.json")
 
-report = generate_report(predictions)
-print(report)
+    if predictions is None:
+        print("Unable to load predictions.")
+    else:
+        report = generate_report(predictions)
+        print(report)
