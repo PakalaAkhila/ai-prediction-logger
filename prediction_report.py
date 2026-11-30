@@ -1,4 +1,5 @@
 from prediction_logger import load_predictions
+import json
 def summarize_predictions(predictions):
     data = {}
     predictions_count = 0
@@ -35,7 +36,7 @@ def generate_report(predictions, threshold=0.80):
     average_confidence = calculate_average(filtered_scores)
 
     data["high_confidence_count"] = len(filtered_scores)
-    data["average_confidence"] = average_confidence
+    data["average_confidence"] = round(average_confidence, 4) if average_confidence is not None else None
 
     return data
 if __name__ == "__main__":
@@ -45,4 +46,4 @@ if __name__ == "__main__":
         print("Unable to load predictions.")
     else:
         report = generate_report(predictions)
-        print(report)
+        print(json.dumps(report, indent=4))
