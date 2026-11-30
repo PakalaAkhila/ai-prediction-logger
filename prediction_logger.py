@@ -76,27 +76,25 @@ def get_user_prediction():
     # Return the dictionary
     return new_prediction
     
-while True:
-    print("\n===== AI Prediction Logger =====")
-    print("1. Add prediction")
-    print("2. View all predictions")
-    print("3. Exit")
+if __name__ == "__main__":
+    while True:
+        print("\n===== AI Prediction Logger =====")
+        print("1. Add prediction")
+        print("2. View all predictions")
+        print("3. Exit")
 
-    choice = input("Enter your choice: ")
+        choice = input("Enter your choice: ")
 
-    if choice == "1":
-        # Collect and add a prediction
-        new_prediction = get_user_prediction()
-        add_prediction(new_prediction,"predictions.json")
-        
+        if choice == "1":
+            new_prediction = get_user_prediction()
+            add_prediction(new_prediction, "predictions.json")
 
-    elif choice == "2":
-        # Load and display predictions
-        saved_data = load_predictions("predictions.json")
-        print(saved_data)
-    elif choice == "3":
-        # Exit the loop
-        break
+        elif choice == "2":
+            saved_data = load_predictions("predictions.json")
+            print(saved_data)
 
-    else:
-        print("Invalid choice")
+        elif choice == "3":
+            break
+
+        else:
+            print("Invalid choice")
